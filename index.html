@@ -1,0 +1,29 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Filtre de commentaires · ScalXia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1525;color:#f5faff;font:16px/1.5 system-ui}main{width:min(94%,950px);margin:auto;padding:5vh 3%}small,a,b{color:#79e0ff}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.045em;line-height:1.04;margin:16px 0}p{color:#c3d1e4;max-width:65ch}section{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:36px 0}label{font-weight:600}input,textarea,button{font:inherit;color:inherit;background:#18263f;border:1px solid #354762;border-radius:12px;padding:12px}textarea,input{width:100%;margin:6px 0 12px}textarea{resize:vertical;min-height:240px}button{cursor:pointer}button:hover{border-color:#79e0ff}li{display:grid;gap:3px;padding:10px 0;border-bottom:1px solid #354762;overflow-wrap:anywhere}ul{padding:0}li small{color:#ffc895}li.ok small{color:#61e0b6}h2{font-size:20px;margin:0}@media(max-width:700px){section{grid-template-columns:100%}}
+</style>
+<main><small>SCALXIA　/　YOUTUBE</small><h1>À qui envoyer le guide ?</h1><p>Teste ton mot-clé avant de préparer une réponse. Le filtre fonctionne sur ton appareil. Rien n’est envoyé.</p>
+<section><div><label>Mot-clé<input id="key" value="guide" maxlength="60"></label><label>Un commentaire par ligne<textarea id="items" maxlength="30000">guide
+GUIDE !
+Guide 🙏
+Tu peux me donner le guide ?
+Ton guide ne fonctionne plus
+Merci pour la vidéo</textarea></label><button id="reset">Reprendre les exemples</button></div><div><h2 id="total" aria-live="polite"></h2><ul id="results"></ul></div></section>
+<p>« Mot seul » ignore les majuscules, la ponctuation, les espaces et les emojis. Les accents comptent. Les autres messages restent à lire. Ce test ne déduit aucune intention.</p>
+<a href="https://scalxia.fr/blog/automatiser-reponses-commentaires-youtube/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pratique_ia">Lire le test de Tim sur ScalXia ↗</a></main>
+<script>
+const get=id=>document.getElementById(id),key=get('key'),items=get('items');
+const clean=s=>s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function update(){
+ const k=clean(key.value),rows=items.value.split('\n').map(s=>s.trim()).filter(Boolean),out=get('results');
+ let hits=0;out.replaceChildren();
+ if(!k){get('total').textContent='Saisis un mot avec des lettres ou des chiffres.';return}
+ for(const s of rows){
+ const li=document.createElement('li'),status=document.createElement('small'),yes=clean(s)===k;
+ if(yes){hits++;li.className='ok'}
+ status.textContent=yes?'Mot seul':'À lire';li.append(s,status);out.append(li);
+ }
+ get('total').textContent=hits+' sur '+rows.length+' · mot seul';
+}
+get('reset').onclick=()=>{key.value=key.defaultValue;items.value=items.defaultValue;update()};key.oninput=items.oninput=update;update();
+</script></html>
